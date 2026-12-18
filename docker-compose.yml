@@ -1,0 +1,47 @@
+services:
+  # ---------- Infrastructure ----------
+  postgres-users:
+    image: postgres:16
+    container_name: nabdia-postgres-users
+    environment:
+      POSTGRES_DB: nabdia_users
+      POSTGRES_USER: nabdia
+      POSTGRES_PASSWORD: nabdia
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_users_data:/var/lib/postgresql/data
+
+  postgres-protocols:
+    image: postgres:16
+    container_name: nabdia-postgres-protocols
+    environment:
+      POSTGRES_DB: nabdia_protocols
+      POSTGRES_USER: nabdia
+      POSTGRES_PASSWORD: nabdia
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_protocols_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant
+    container_name: nabdia-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  ollama:
+    image: ollama/ollama
+    container_name: nabdia-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  postgres_users_data:
+  postgres_protocols_data:
+  qdrant_data:
+  ollama_data:

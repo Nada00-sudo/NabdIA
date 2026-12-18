@@ -1,0 +1,26 @@
+# Secrets : ne jamais envoyer sur GitHub
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Windows / Mac
+.DS_Store
+Thumbs.db
+
+# Java / Maven (Douae, Salma)
+target/
+*.class
+*.jar
+
+# Python (Nada)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (frontend)
+node_modules/
+dist/
