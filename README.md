@@ -34,6 +34,3 @@ Règle : chaque service possède ses données. Aucun accès direct à la base d'
 - Fin de sprint : Pull Request vers `develop`, relue par une autre personne.
 - Chacun ne modifie que le dossier de son service.
 
-## Scénarios (noms communs)
-
-`ARRET_CARDIAQUE`, `HEMORRAGIE`, `BRULURE`, `ETOUFFEMENT`, `INCONSCIENCE`, `AVC`, `INCONNU`
