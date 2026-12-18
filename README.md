@@ -28,9 +28,9 @@ Règle : chaque service possède ses données. Aucun accès direct à la base d'
 - `main` : version stable, aucun push direct.
 - `develop` : branche d'intégration.
 - Une branche par personne, créée depuis `develop` :
-  - `feature/users` (Douae)
-  - `feature/ai` (Nada)
-  - `feature/protocols` (Salma)
+  - `feature/users` 
+  - `feature/ai` 
+  - `feature/protocols` 
 - Fin de sprint : Pull Request vers `develop`, relue par une autre personne.
 - Chacun ne modifie que le dossier de son service.
 
