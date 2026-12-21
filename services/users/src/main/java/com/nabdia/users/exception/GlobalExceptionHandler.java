@@ -1,8 +1,8 @@
 package com.nabdia.users.exception;
 
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.ProblemDetail;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

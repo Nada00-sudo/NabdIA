@@ -1,27 +1,14 @@
 package com.nabdia.users.security;
 
-import com.nabdia.users.dto.*;
-import com.nabdia.users.entity.*;
-import com.nabdia.users.repository.*;
-import lombok.RequiredArgsConstructor;
-import jakarta.persistence.EntityManager;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
+import com.nabdia.users.dto.Access;
 import java.time.Instant;
 import java.util.*;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-import static org.springframework.http.HttpStatus.*;
+import org.springframework.stereotype.Service;
 
-
-@org.springframework.stereotype.Service
+@Service
 @RequiredArgsConstructor
 public class TokenService {
     private final JwtEncoder encoder;
