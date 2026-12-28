@@ -9,6 +9,17 @@ from schemas.classification import (
     ClassificationRequest,
     ClassificationResponse
 )
+from uuid import uuid4
+
+from fastapi import HTTPException
+
+from graphs.emergency_graph import emergency_graph
+
+from schemas.guidance import (
+    MessageRequest,
+    NextStepRequest,
+    GuidanceResponse
+)
 
 from schemas.interpretation import (
     InterpretationRequest,
@@ -52,3 +63,78 @@ def interpret(request: InterpretationRequest):
 def classify(request: ClassificationRequest):
 
     return classifier_agent.classify(request.message)
+
+
+
+@app.post(
+    "/ai/message",
+    response_model=GuidanceResponse
+)
+def process_message(request: MessageRequest):
+
+    session_id = str(uuid4())
+
+    config = {
+        "configurable": {
+            "thread_id": session_id
+        }
+    }
+
+    result = emergency_graph.invoke(
+        {
+            "session_id": session_id,
+            "message": request.message
+        },
+        config=config
+    )
+
+    return GuidanceResponse(**result)
+
+
+
+@app.post(
+    "/ai/next-step",
+    response_model=GuidanceResponse
+)
+def process_next_step(request: NextStepRequest):
+
+    config = {
+        "configurable": {
+            "thread_id": request.session_id
+        }
+    }
+
+    state = emergency_graph.get_state(config).values
+
+    if not state:
+        raise HTTPException(
+            status_code=404,
+            detail="Session introuvable"
+        )
+
+    if state.get("finished"):
+        raise HTTPException(
+            status_code=409,
+            detail="Session déjà terminée"
+        )
+
+    if state.get("current_step") != request.current_step:
+        raise HTTPException(
+            status_code=409,
+            detail="Étape incorrecte"
+        )
+
+    if not state.get("question"):
+        raise HTTPException(
+            status_code=409,
+            detail="Aucune question en attente"
+        )
+
+    result = emergency_graph.invoke(
+        {
+            "user_response": request.message
+        },
+        config=config
+    )
+
+    return GuidanceResponse(**result)

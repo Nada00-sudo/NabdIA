@@ -4,7 +4,7 @@ httpx
 python-dotenv
 pydantic
 pytest
-
+langgraph
 # Pydantic permet de définir et de valider la structure des données entrantes et sortantes de notre API.
 
 # Pytest permet de réaliser des tests automatisés.

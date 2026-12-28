@@ -1,0 +1,39 @@
+{
+    "HEMORRAGIE": {
+        "id": 1,
+        "scenario": "HEMORRAGIE",
+        "langue": "fr",
+        "version": 1,
+        "statut": "TEST",
+        "etapes": [
+            {
+                "ordre": 1,
+                "consigne": "Consigne fictive de test 1",
+                "question": "La personne saigne-t-elle ?",
+                "type_question": "SAIGNEMENT",
+                "transitions": [
+                    {
+                        "condition": "SAIGNEMENT_PRESENT",
+                        "etape_suivante": 2
+                    },
+                    {
+                        "condition": "SAIGNEMENT_ABSENT",
+                        "etape_suivante": 3
+                    }
+                ]
+            },
+            {
+                "ordre": 2,
+                "consigne": "Consigne fictive de test 2",
+                "question": null,
+                "transitions": []
+            },
+            {
+                "ordre": 3,
+                "consigne": "Consigne fictive de test 3",
+                "question": null,
+                "transitions": []
+            }
+        ]
+    }
+}
