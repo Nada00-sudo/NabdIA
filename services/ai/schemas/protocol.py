@@ -1,0 +1,72 @@
+
+from typing import Optional
+from pydantic import BaseModel, Field, model_validator
+
+from schemas.classification import Scenario
+from schemas.interpretation import Interpretation
+
+
+class Transition(BaseModel):
+
+    condition: Interpretation
+    etape_suivante: int = Field(ge=1)
+
+
+class ProtocolStep(BaseModel):
+
+    ordre: int = Field(ge=1)
+    consigne: str = Field(min_length=1)
+
+    question: Optional[str] = None
+    type_question: Optional[str] = None
+
+    transitions: list[Transition] = Field(
+        default_factory=list
+    )
+
+
+class Protocol(BaseModel):
+
+    id: int = Field(ge=1)
+    scenario: Scenario
+    langue: str = "fr"
+    version: int = Field(ge=1)
+    statut: str
+
+    etapes: list[ProtocolStep] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_steps(self):
+
+        orders = [step.ordre for step in self.etapes]
+
+        if len(orders) != len(set(orders)):
+            raise ValueError("Étapes dupliquées")
+
+        if orders[0] != 1:
+            raise ValueError("La première étape doit être 1")
+
+        if self.scenario == Scenario.INCONNU:
+            raise ValueError("Scénario non autorisé")
+
+        for step in self.etapes:
+
+            if step.transitions and not step.question:
+                raise ValueError("Question manquante")
+
+            conditions = [
+                t.condition for t in step.transitions
+            ]
+
+            if len(conditions) != len(set(conditions)):
+                raise ValueError("Conditions dupliquées")
+
+            for transition in step.transitions:
+
+                if transition.etape_suivante not in orders:
+                    raise ValueError("Transition invalide")
+
+                if transition.condition == Interpretation.INCONNU:
+                    raise ValueError("Transition incertaine interdite")
+
+        return self
