@@ -16,7 +16,7 @@ class EmergencyState(TypedDict, total=False):
     protocol: dict
 
     current_step: int
-    instruction: str
+    instruction: Optional[str]
     question: Optional[str]
 
     user_response: str

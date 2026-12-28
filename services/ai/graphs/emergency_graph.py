@@ -2,7 +2,7 @@
 from langgraph.graph import StateGraph, START, END
 
 from graphs.state import EmergencyState
-
+from graphs.nodes import safe_fallback
 from graphs.nodes import (
     classify_message,
     fetch_protocol,
@@ -26,7 +26,16 @@ def route_request(state: EmergencyState) -> str:
 
     return "initial"
 
+def route_classification(state: EmergencyState) -> str:
 
+    if (
+        not state.get("scenario")
+        or state.get("scenario") == "INCONNU"
+        or state.get("classification_confidence", 0.0) < 0.7
+    ):
+        return "fallback"
+
+    return "protocol"
 def build_graph():
 
     graph = StateGraph(EmergencyState)
@@ -36,7 +45,7 @@ def build_graph():
     graph.add_node("fetch_protocol", fetch_protocol)
     graph.add_node("interpret_response", interpret_response)
     graph.add_node("select_next_step", select_next_step)
-
+    graph.add_node("safe_fallback", safe_fallback)
     # Choisir le parcours
     graph.add_conditional_edges(
         START,
@@ -49,7 +58,16 @@ def build_graph():
     )
 
     # Parcours initial
-    graph.add_edge("classify_message", "fetch_protocol")
+    graph.add_conditional_edges(
+        "classify_message",
+        route_classification,
+        {
+            "protocol": "fetch_protocol",
+            "fallback": "safe_fallback"
+        }
+    )
+
+    graph.add_edge("safe_fallback", END)
     graph.add_edge("fetch_protocol", END)
 
     # Parcours de réponse

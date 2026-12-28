@@ -1,7 +1,7 @@
 
 import json
 import httpx
-
+from guardrails.output_guard import OutputGuard
 from pydantic import ValidationError
 from agents.ollama_client import OllamaClient
 from schemas.interpretation import (
@@ -14,7 +14,7 @@ class ResponseInterpreterAgent:
 
     def __init__(self):
         self.ollama = OllamaClient()
-
+        self.output_guard = OutputGuard()
     def interpret(
         self, question: str, message: str
     ) -> InterpretationResponse:
@@ -70,27 +70,15 @@ Réponse du témoin :
         try:
             response = self.ollama.generate(prompt)
 
-            print("Réponse brute du LLM :", repr(response))
-
             result = InterpretationResponse.model_validate_json(
                 response
             )
 
-            print("Résultat validé :", result)
+            return self.output_guard.validate_interpretation(
+                result
+            )
 
-            if result.confidence < 0.7:
-                print("Score de confiance insuffisant")
-                return self.fallback()
-
-            return result
-
-        except (
-            httpx.HTTPError,
-            ValueError,
-            KeyError,
-            ValidationError
-        ) as e:
-            print("Erreur :", type(e).__name__, str(e))
+        except (httpx.HTTPError, ValueError, KeyError, ValidationError):
             return self.fallback()
 
 

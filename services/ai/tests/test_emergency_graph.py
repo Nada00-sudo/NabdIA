@@ -149,7 +149,11 @@ def test_unknown_scenario(graph):
 
     assert result["scenario"] == "INCONNU"
     assert result["finished"] is True
-    assert result["error"] == "Protocole introuvable"
+    assert result["error"] == (
+        "Situation non identifiée avec suffisamment de confiance"
+    )
+
+    assert result["instruction"] is None
 
 
 # Test 6 : conservation du State

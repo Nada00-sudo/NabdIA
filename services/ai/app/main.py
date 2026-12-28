@@ -1,5 +1,7 @@
 
-from fastapi import FastAPI
+from uuid import uuid4
+
+from fastapi import FastAPI, HTTPException
 
 from agents.ollama_client import OllamaClient
 from agents.classifier import ClassifierAgent
@@ -9,11 +11,11 @@ from schemas.classification import (
     ClassificationRequest,
     ClassificationResponse
 )
-from uuid import uuid4
 
-from fastapi import HTTPException
-
-from graphs.emergency_graph import emergency_graph
+from schemas.interpretation import (
+    InterpretationRequest,
+    InterpretationResponse
+)
 
 from schemas.guidance import (
     MessageRequest,
@@ -21,21 +23,48 @@ from schemas.guidance import (
     GuidanceResponse
 )
 
-from schemas.interpretation import (
-    InterpretationRequest,
-    InterpretationResponse
-)
+from graphs.emergency_graph import emergency_graph
+from guardrails.input_guard import InputGuard
+
+
 app = FastAPI(
     title="NabdIA - AI & Guidance Service",
     version="1.0.0"
 )
 
+
+# Initialisation des composants
 ollama_client = OllamaClient()
 classifier_agent = ClassifierAgent()
 response_interpreter = ResponseInterpreterAgent()
+input_guard = InputGuard()
 
+
+# Validation et anonymisation des messages
+def sanitize_message(message: str) -> str:
+
+    try:
+        input_guard.validate(message)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=422,
+            detail=str(e)
+        )
+
+    try:
+        return input_guard.sanitize(message)
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Protection des données indisponible"
+        )
+
+
+# Vérification de l'état du service
 @app.get("/health")
-def health_check():
+def health():
 
     available = ollama_client.is_available()
 
@@ -45,32 +74,43 @@ def health_check():
         "ollama": "UP" if available else "UNAVAILABLE"
     }
 
-@app.post(
-    "/ai/interpret",
-    response_model=InterpretationResponse
-)
-def interpret(request: InterpretationRequest):
 
-    return response_interpreter.interpret(
-        request.question,
-        request.message
-    )
-
+# Classification
 @app.post(
     "/ai/classify",
     response_model=ClassificationResponse
 )
 def classify(request: ClassificationRequest):
 
-    return classifier_agent.classify(request.message)
+    safe_message = sanitize_message(request.message)
+
+    return classifier_agent.classify(safe_message)
 
 
+# Interprétation
+@app.post(
+    "/ai/interpret",
+    response_model=InterpretationResponse
+)
+def interpret(request: InterpretationRequest):
 
+    safe_question = sanitize_message(request.question)
+    safe_message = sanitize_message(request.message)
+
+    return response_interpreter.interpret(
+        question=safe_question,
+        message=safe_message
+    )
+
+
+# Démarrage d'une session
 @app.post(
     "/ai/message",
     response_model=GuidanceResponse
 )
 def process_message(request: MessageRequest):
+
+    safe_message = sanitize_message(request.message)
 
     session_id = str(uuid4())
 
@@ -83,7 +123,7 @@ def process_message(request: MessageRequest):
     result = emergency_graph.invoke(
         {
             "session_id": session_id,
-            "message": request.message
+            "message": safe_message
         },
         config=config
     )
@@ -91,7 +131,7 @@ def process_message(request: MessageRequest):
     return GuidanceResponse(**result)
 
 
-
+# Passage à l'étape suivante
 @app.post(
     "/ai/next-step",
     response_model=GuidanceResponse
@@ -130,9 +170,11 @@ def process_next_step(request: NextStepRequest):
             detail="Aucune question en attente"
         )
 
+    safe_message = sanitize_message(request.message)
+
     result = emergency_graph.invoke(
         {
-            "user_response": request.message
+            "user_response": safe_message
         },
         config=config
     )

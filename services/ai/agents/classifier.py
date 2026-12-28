@@ -2,15 +2,17 @@
 import json
 import httpx
 
+from pydantic import ValidationError
+from guardrails.output_guard import OutputGuard
 from agents.ollama_client import OllamaClient
 from schemas.classification import Scenario, ClassificationResponse
-from pydantic import ValidationError
 
 
 class ClassifierAgent:
 
     def __init__(self):
         self.ollama = OllamaClient()
+        self.output_guard = OutputGuard()
 
     def classify(self, message: str) -> ClassificationResponse:
 
@@ -50,13 +52,11 @@ Message du témoin :
                 response
             )
 
-            if result.confidence < 0.7:
-                return self.fallback()
+            return self.output_guard.validate_classification(
+                result
+            )
 
-            return result
-
-        except (httpx.HTTPError, ValueError, KeyError,
-                ValidationError):
+        except (httpx.HTTPError, ValueError, KeyError, ValidationError):
             return self.fallback()
 
     def fallback(self) -> ClassificationResponse:

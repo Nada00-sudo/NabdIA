@@ -139,3 +139,11 @@ def select_next_step(state: EmergencyState) -> dict:
             "instruction": "",
             "question": None
         }
+def safe_fallback(state: EmergencyState) -> dict:
+
+    return {
+        "finished": True,
+        "instruction": None,
+        "question": None,
+        "error": "Situation non identifiée avec suffisamment de confiance"
+    }
