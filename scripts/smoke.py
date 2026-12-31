@@ -23,6 +23,11 @@ def call(path, expected=200, body=None, token=None, base=BASE):
         status, raw = e.code, e.read()
     if status != expected:
         raise AssertionError(f"{path}: attendu HTTP {expected}, reçu {status}")
+    # A denied gateway route returns Nginx's HTML error page. The expected
+    # HTTP status is the contract for negative tests; successful API calls
+    # must still return valid JSON when a body is present.
+    if expected >= 400:
+        return None
     return json.loads(raw) if raw else None
 
 def wait():
