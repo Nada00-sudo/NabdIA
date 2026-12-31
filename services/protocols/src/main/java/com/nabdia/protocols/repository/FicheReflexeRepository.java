@@ -8,6 +8,8 @@ import java.util.Optional;
 
 public interface FicheReflexeRepository extends JpaRepository<FicheReflexe, Long> {
 
+    Optional<FicheReflexe> findFirstByScenarioAndLangueOrderByVersionDesc(String scenario, String langue);
+
     Optional<FicheReflexe> findFirstByScenarioAndLangueAndStatutOrderByVersionDesc(
             String scenario, String langue, StatutFiche statut);
 }

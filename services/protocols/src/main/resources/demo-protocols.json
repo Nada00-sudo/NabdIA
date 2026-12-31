@@ -1,0 +1,224 @@
+[
+  {
+    "scenario": "HEMORRAGIE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive de test 1",
+        "question": "La personne saigne-t-elle ?",
+        "typeQuestion": "SAIGNEMENT",
+        "transitions": [
+          {
+            "condition": "SAIGNEMENT_PRESENT",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "SAIGNEMENT_ABSENT",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Consigne fictive de test 2",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Consigne fictive de test 3",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "ARRET_CARDIAQUE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive - arrêt cardiaque",
+        "question": "La personne respire-t-elle normalement ?",
+        "typeQuestion": "RESPIRATION",
+        "transitions": [
+          {
+            "condition": "RESPIRATION_PRESENTE",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "RESPIRATION_ABSENTE",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Fin fictive du parcours A",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Fin fictive du parcours B",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "BRULURE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive - brûlure",
+        "question": "La personne est-elle consciente ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Fin fictive du parcours A",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Fin fictive du parcours B",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "ETOUFFEMENT",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive - étouffement",
+        "question": "La personne peut-elle parler ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Fin fictive du parcours A",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Fin fictive du parcours B",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "INCONSCIENCE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive - inconscience",
+        "question": "La personne respire-t-elle normalement ?",
+        "typeQuestion": "RESPIRATION",
+        "transitions": [
+          {
+            "condition": "RESPIRATION_PRESENTE",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "RESPIRATION_ABSENTE",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Fin fictive du parcours A",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Fin fictive du parcours B",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "AVC",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Consigne fictive - AVC",
+        "question": "La personne présente-t-elle des difficultés à parler ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "consigne": "Fin fictive du parcours A",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 3,
+        "consigne": "Fin fictive du parcours B",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  }
+]

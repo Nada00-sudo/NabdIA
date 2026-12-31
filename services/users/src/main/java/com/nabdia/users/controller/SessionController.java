@@ -25,6 +25,24 @@ public class SessionController {
         return service.respond(id, jwt, input);
     }
 
+    @PostMapping("/api/sessions/{id}/guidance")
+    public com.fasterxml.jackson.databind.JsonNode guide(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+                                                       @Valid @RequestBody GuidanceStart input) {
+        return service.guide(id, jwt, input);
+    }
+
+    @PostMapping("/api/sessions/{id}/guidance/next")
+    public com.fasterxml.jackson.databind.JsonNode next(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+                                                      @Valid @RequestBody GuidanceNext input) {
+        return service.next(id, jwt, input);
+    }
+
+    @PostMapping("/api/sessions/{id}/location")
+    public Summary locate(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+                          @Valid @RequestBody LocationUpdate input) {
+        return service.locate(id, jwt, input);
+    }
+
     @GetMapping("/api/sessions/history")
     public List<Summary> history(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue="0") int page) {
         return service.history(jwt, page);

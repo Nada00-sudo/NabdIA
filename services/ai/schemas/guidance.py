@@ -6,6 +6,7 @@ from schemas.classification import Scenario
 from schemas.interpretation import Interpretation
 
 class MessageRequest(BaseModel):
+    session_id: Optional[str] = Field(default=None, min_length=1, max_length=100)
 
     message: str = Field(
         min_length=1,
@@ -14,7 +15,8 @@ class MessageRequest(BaseModel):
 
 class NextStepRequest(BaseModel):
 
-    session_id: str = Field(min_length=1)
+    session_id: str = Field(min_length=1, max_length=100)
+    operation_id: Optional[str] = Field(default=None, min_length=1, max_length=100)
 
     message: str = Field(
         min_length=1,
@@ -32,6 +34,9 @@ class GuidanceResponse(BaseModel):
     classification_confidence: Optional[float] = None
 
     current_step: Optional[int] = None
+    protocol_id: Optional[int] = None
+    protocol_version: Optional[int] = None
+    protocol_status: Optional[str] = None
 
     instruction: Optional[str] = None
 

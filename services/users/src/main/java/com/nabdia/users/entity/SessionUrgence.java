@@ -16,5 +16,9 @@ public class SessionUrgence {
     private Instant endedAt;
     private Double latitude, longitude;
     private String langue;
+    @Column(length=8000) private String guidanceResult;
+    @Column(length=100) private String lastOperationId;
+    private Boolean lastOperationAnswer;
+    private Integer lastOperationStep;
     @Enumerated(EnumType.STRING) private Status status = Status.ACTIVE;
 }

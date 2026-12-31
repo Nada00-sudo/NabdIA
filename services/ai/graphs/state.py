@@ -14,6 +14,12 @@ class EmergencyState(TypedDict, total=False):
     classification_confidence: float
 
     protocol: dict
+    protocol_id: int
+    protocol_version: int
+    protocol_status: str
+    operation_id: str
+    operation_message: str
+    operation_step: int
 
     current_step: int
     instruction: Optional[str]

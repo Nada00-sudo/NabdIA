@@ -69,4 +69,19 @@ class Protocol(BaseModel):
                 if transition.condition == Interpretation.INCONNU:
                     raise ValueError("Transition incertaine interdite")
 
+        # Parcours acyclique et toutes les étapes atteignables.
+        by_order = {step.ordre: step for step in self.etapes}
+        visited = set()
+        pending = [1]
+        while pending:
+            order = pending.pop()
+            if order in visited:
+                continue
+            visited.add(order)
+            for t in by_order[order].transitions:
+                if t.etape_suivante <= order:
+                    raise ValueError("Boucle interdite")
+                pending.append(t.etape_suivante)
+        if visited != set(orders):
+            raise ValueError("Étape inaccessible")
         return self

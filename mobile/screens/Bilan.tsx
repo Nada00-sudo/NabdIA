@@ -10,6 +10,8 @@ export function Bilan({ report }: { report: Report }) {
       <Text style={s.heading}>Bilan de session</Text>
       <View style={s.card}>
         <Text style={s.text}>{session.scenario.replace(/_/g, " ")}</Text>
+        {session.latitude != null && session.longitude != null &&
+          <Text style={s.text}>Position · {session.latitude.toFixed(5)}, {session.longitude.toFixed(5)}</Text>}
         <Text style={s.text}>Début · {start.toLocaleString()}</Text>
         <Text style={s.text}>
           {end

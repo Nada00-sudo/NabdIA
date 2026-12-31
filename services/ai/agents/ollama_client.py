@@ -12,7 +12,9 @@ class OllamaClient:
             json={
                 "model": OLLAMA_MODEL,
                 "prompt": prompt,
-                "stream": False
+                "stream": False,
+                "format": "json",
+                "options": {"temperature": 0}
             },
             timeout=120.0
         )

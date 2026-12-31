@@ -25,6 +25,9 @@ public class EtapeProtocole {
     @Column(nullable = false, length = 500)
     private String consigne;
 
+    @Column(length = 500)
+    private String question;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "type_question", nullable = false)
     private TypeQuestion typeQuestion;

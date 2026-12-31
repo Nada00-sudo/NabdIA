@@ -140,6 +140,10 @@ export default function App() {
       const { coords } = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       });
+      if (!active) return;
+      await request("/api/sessions/" + active.id + "/location", active.access.token, {
+        latitude: coords.latitude, longitude: coords.longitude,
+      });
       setGps(coords.latitude.toFixed(5) + ", " + coords.longitude.toFixed(5));
     } catch {
       setGps("GPS indisponible. Continuez sans localisation.");
@@ -154,12 +158,10 @@ export default function App() {
       answer,
     };
     setPending(next);
-    const { question, operationId } = next;
-    await request(
-      "/api/sessions/" + active.id + "/responses",
-      active.access.token,
-      { question, operationId, answer: next.answer },
-    );
+    if (demo) {
+      await request("/api/sessions/" + active.id + "/responses", active.access.token,
+        { question: next.question, operationId: next.operationId, answer: next.answer });
+    }
     setStep(await guidance(active, "", next));
     setPending(undefined);
   }
@@ -330,11 +332,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
+                    {step.simulated && <Text style={s.text}>Fiche fictive de démonstration</Text>}
+                    {step.error && <Text accessibilityRole="alert" style={{ color: "#ac2136" }}>
+                      {step.error}. En cas d’urgence réelle, contactez directement les secours.
+                    </Text>}
                     {step.consigne && (
                       <Text style={s.text}>{step.consigne}</Text>
                     )}
                     {step.done ? (
-                      <Text style={s.text}>Guidage terminé</Text>
+                      <Text style={s.text}>{step.error ? "Guidage interrompu" : "Guidage terminé"}</Text>
                     ) : (
                       <>
                         <Text style={s.heading}>{step.question}</Text>
@@ -362,12 +368,12 @@ export default function App() {
                 )}
                 <View style={s.card}>
                   <Text style={s.text}>
-                    {gps || "Position facultative, visible ici uniquement."}
+                    {gps || "Position facultative : le bouton enregistre les coordonnées dans le bilan, sans les transmettre à l’IA."}
                   </Text>
                   <Button
                     kind="light"
-                    title="Afficher ma position"
-                    action={() => void locate()}
+                    title="Enregistrer ma position"
+                    action={() => run(locate)}
                   />
                 </View>
                 <Button

@@ -1,5 +1,8 @@
 
+import httpx
 from pydantic import ValidationError
+from app.config import PROTOCOL_MODE
+from clients.protocol_client import ProtocolClient
 
 from graphs.state import EmergencyState
 from agents.classifier import ClassifierAgent
@@ -11,7 +14,7 @@ from clients.mock_protocol_client import MockProtocolClient
 # Initialisation des composants
 classifier_agent = ClassifierAgent()
 response_interpreter = ResponseInterpreterAgent()
-protocol_client = MockProtocolClient()
+protocol_client = MockProtocolClient() if PROTOCOL_MODE == "mock" else ProtocolClient()
 
 
 # ==========================================
@@ -55,6 +58,9 @@ def fetch_protocol(state: EmergencyState) -> dict:
 
         return {
             "protocol": protocol.model_dump(mode="json"),
+            "protocol_id": protocol.id,
+            "protocol_version": protocol.version,
+            "protocol_status": protocol.statut,
             "current_step": first_step.ordre,
             "instruction": first_step.consigne,
             "question": first_step.question,
@@ -63,6 +69,7 @@ def fetch_protocol(state: EmergencyState) -> dict:
         }
 
     except (
+        httpx.HTTPError,
         OSError,
         ValueError,
         KeyError,

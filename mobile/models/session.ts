@@ -6,6 +6,8 @@ export type Summary = {
   endedAt: string | null;
   status: string;
   scenario: string;
+  latitude?: number | null;
+  longitude?: number | null;
 };
 export type Report = {
   session: Summary;
@@ -21,6 +23,8 @@ export type Step = {
   done: boolean;
   protocolId?: number;
   version?: number;
+  error?: string;
+  simulated?: boolean;
 };
 export type Pending = {
   operationId: string;

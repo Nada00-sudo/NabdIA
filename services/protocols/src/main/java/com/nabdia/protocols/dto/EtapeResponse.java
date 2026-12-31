@@ -8,6 +8,7 @@ public record EtapeResponse(
         Long id,
         Integer ordre,
         String consigne,
+        String question,
         TypeQuestion typeQuestion,
         List<TransitionResponse> transitions) {
 }

@@ -1,5 +1,11 @@
 
 from uuid import uuid4
+from threading import Lock
+
+SESSION_LOCKS = [Lock() for _ in range(64)]
+
+def session_lock(session_id):
+    return SESSION_LOCKS[hash(session_id) % len(SESSION_LOCKS)]
 
 from fastapi import FastAPI, HTTPException
 
@@ -112,7 +118,7 @@ def process_message(request: MessageRequest):
 
     safe_message = sanitize_message(request.message)
 
-    session_id = str(uuid4())
+    session_id = request.session_id or str(uuid4())
 
     config = {
         "configurable": {
@@ -120,15 +126,15 @@ def process_message(request: MessageRequest):
         }
     }
 
-    result = emergency_graph.invoke(
-        {
-            "session_id": session_id,
-            "message": safe_message
-        },
-        config=config
-    )
-
-    return GuidanceResponse(**result)
+    with session_lock(session_id):
+        state = emergency_graph.get_state(config).values
+        if state:
+            return GuidanceResponse(**state)
+        result = emergency_graph.invoke(
+            {"session_id": session_id, "message": safe_message},
+            config=config
+        )
+        return GuidanceResponse(**result)
 
 
 # Passage à l'étape suivante
@@ -144,39 +150,32 @@ def process_next_step(request: NextStepRequest):
         }
     }
 
-    state = emergency_graph.get_state(config).values
+    with session_lock(request.session_id):
+        state = emergency_graph.get_state(config).values
+        if not state:
+            raise HTTPException(status_code=404, detail="Session introuvable")
 
-    if not state:
-        raise HTTPException(
-            status_code=404,
-            detail="Session introuvable"
+        safe_message = sanitize_message(request.message)
+
+        # Identifiant de l'opération: même réponse après une perte réseau.
+        if request.operation_id and state.get("operation_id") == request.operation_id:
+            if (state.get("operation_message") != safe_message
+                    or state.get("operation_step") != request.current_step):
+                raise HTTPException(status_code=409, detail="Opération incohérente")
+            return GuidanceResponse(**state)
+
+        if state.get("finished"):
+            raise HTTPException(status_code=409, detail="Session déjà terminée")
+        if state.get("current_step") != request.current_step:
+            raise HTTPException(status_code=409, detail="Étape incorrecte")
+        if not state.get("question"):
+            raise HTTPException(status_code=409, detail="Aucune question en attente")
+
+        result = emergency_graph.invoke(
+            {"user_response": safe_message,
+             "operation_id": request.operation_id or "",
+             "operation_message": safe_message,
+             "operation_step": request.current_step},
+            config=config
         )
-
-    if state.get("finished"):
-        raise HTTPException(
-            status_code=409,
-            detail="Session déjà terminée"
-        )
-
-    if state.get("current_step") != request.current_step:
-        raise HTTPException(
-            status_code=409,
-            detail="Étape incorrecte"
-        )
-
-    if not state.get("question"):
-        raise HTTPException(
-            status_code=409,
-            detail="Aucune question en attente"
-        )
-
-    safe_message = sanitize_message(request.message)
-
-    result = emergency_graph.invoke(
-        {
-            "user_response": safe_message
-        },
-        config=config
-    )
-
-    return GuidanceResponse(**result)
+        return GuidanceResponse(**result)

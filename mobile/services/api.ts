@@ -3,8 +3,8 @@ import type { Active, Step, Pending } from "../models/session";
 const base =
   process.env.EXPO_PUBLIC_API_URL ||
   (Platform.OS === "android"
-    ? "http://10.0.2.2:8081"
-    : "http://localhost:8081");
+    ? "http://10.0.2.2:8080"
+    : "http://localhost:8080");
 export const demo = process.env.EXPO_PUBLIC_DEMO === "1";
 export class ApiError extends Error {
   constructor(
@@ -20,7 +20,7 @@ export async function request<T>(
   data?: unknown,
 ): Promise<T> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 145000);
   try {
     const r = await fetch(base + path, {
       method: data === undefined ? "GET" : "POST",
@@ -64,23 +64,26 @@ export async function guidance(
       done: !!p,
       question: "Le bouton de démonstration est-il visible ?",
     };
-  const step = await request<Step>(
-    p ? "/ai/next-step" : "/ai/message",
+  type WireStep = {
+    session_id: string; scenario: string; current_step: number | null;
+    question: string | null; instruction: string | null; finished: boolean;
+    protocol_id: number | null; protocol_version: number | null;
+    protocol_status: string | null; error: string | null;
+  };
+  const wire = await request<WireStep>(
+    "/api/sessions/" + s.id + "/guidance" + (p ? "/next" : ""),
     s.access.token,
-    {
-      sessionId: s.id,
-      ...(p
-        ? { operationId: p.operationId, stepId: p.stepId, answer: p.answer }
-        : { message, langue: "fr" }),
-    },
+    p ? { operationId: p.operationId, currentStep: Number(p.stepId), answer: p.answer } : { message },
   );
-  if (
-    step.sessionId !== s.id ||
-    typeof step.done !== "boolean" ||
-    !step.scenario ||
-    (!step.done && (!step.question || step.stepId == null)) ||
-    ((step.consigne || step.question) && (!step.protocolId || !step.version))
-  )
+  if (wire.session_id !== s.id || typeof wire.finished !== "boolean" || !wire.scenario ||
+      (!wire.finished && (!wire.question || !wire.current_step)) ||
+      ((wire.instruction || wire.question) &&
+       (!wire.protocol_id || !wire.protocol_version ||
+        !["TEST", "VALIDATED"].includes(wire.protocol_status || ""))))
     throw new Error("Étape non vérifiable. Guidage interrompu.");
-  return step;
+  return { sessionId: wire.session_id, scenario: wire.scenario,
+    stepId: wire.current_step ?? 0, question: wire.question ?? undefined,
+    consigne: wire.instruction ?? undefined, done: wire.finished,
+    protocolId: wire.protocol_id ?? undefined, version: wire.protocol_version ?? undefined,
+    error: wire.error ?? undefined, simulated: wire.protocol_status === "TEST" };
 }

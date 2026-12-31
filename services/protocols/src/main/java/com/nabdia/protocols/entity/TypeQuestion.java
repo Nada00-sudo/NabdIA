@@ -1,7 +1,5 @@
 package com.nabdia.protocols.entity;
 
 public enum TypeQuestion {
-    OUI_NON,
-    INFO,
-    FIN
+    OUI_NON, RESPIRATION, SAIGNEMENT, INFO, FIN
 }
