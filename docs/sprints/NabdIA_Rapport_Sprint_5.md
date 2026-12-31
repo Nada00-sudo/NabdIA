@@ -5,7 +5,7 @@
 **Établissement :** ENSA Tanger, Génie Informatique  
 **Équipe :** Nada El Oukili, Douae Rajei, Salma Marzouk  
 **Date de validation locale :** 31 décembre 2026  
-**Branche finale :** `sprint/5-validation` (publication GitHub à effectuer)
+**Branche finale :** `sprint/5-validation` (publiée sur GitHub ; [PR #17 vers develop](https://github.com/Nada00-sudo/NabdIA/pull/17))
 
 ### 1. Objectif du sprint
 Valider les services intégrés du Sprint 4, couvrir les erreurs et l'isolation des sessions, automatiser
@@ -22,9 +22,9 @@ que chaque membre a personnellement exécuté toutes les modifications d'intégr
 | S5-03 | Salma | Tester le cycle de vie des fiches | H2, refus d'accès admin, transitions invalides, six fiches TEST, non-promotion | Done local – 4/4 |
 | S5-04 | Équipe | Tester l'intégration de bout en bout | 3 services démarrés, parcours Oui/Non, inscription, JWT, GPS, historique et bilan | Done local avec H2 et Ollama simulé |
 | S5-05 | Douae | Vérifier la compilation du frontend | TypeScript sans erreur et export web Expo réussi | Done local |
-| S5-06 | Équipe | Mettre en place GitHub Actions | CI Python, Maven, TypeScript, Compose, smoke conteneurisé avec double Ollama | Réalisé ; exécution GitHub à vérifier |
+| S5-06 | Équipe | Mettre en place GitHub Actions | CI Python, Maven, TypeScript, Compose, smoke conteneurisé avec double Ollama | Réalisé ; workflow GitHub déclenché, résultat à confirmer |
 | S5-07 | Équipe | Vérifier Docker/PostgreSQL/Mistral réel | Démarrer les conteneurs et exécuter smoke.py avec le modèle local Mistral | À valider sur machine Docker |
-| S5-08 | Équipe | Livrer rapports, README et PR finale | Branches Sprint 3/4/5, rapports Markdown, instructions ; PR vers develop après revue | Préparé localement ; publication à faire |
+| S5-08 | Équipe | Livrer rapports, README et PR finale | Branches Sprint 3/4/5, rapports Markdown, instructions ; PR vers develop après revue | Branches et rapports publiés ; PR #17 ouverte en brouillon |
 
 ### 3. Résultats effectivement observés
 | Vérification | Résultat | Conditions |
@@ -68,8 +68,9 @@ puis `python scripts/smoke.py`. Ce profil simule le modèle, pas une évaluation
 ### 6. Conclusion et livraison
 L'intégration logicielle des trois microservices est vérifiée en environnement local de test ;
 l'application web a été compilée. Docker/PostgreSQL, Mistral réel, téléphone et CI distante demeurent
-des critères de recette à vérifier. La publication GitHub n'a pas été effectuée faute
-d'autorisation d'écriture, les branches historiques n'ont pas été modifiées. Une PR finale
-`sprint/5-validation → develop` peut être créée après import des branches et revue d'équipe.
+des critères de recette à vérifier. La publication GitHub a été effectuée le 31 décembre 2026 après connexion du compte. Les trois branches
+de sprint ont été vérifiées par comparaison des arbres Git avec la livraison locale ; les branches
+historiques n'ont pas été modifiées. La [PR #17](https://github.com/Nada00-sudo/NabdIA/pull/17)
+`sprint/5-validation → develop` est ouverte en brouillon, en attente de la CI et de la revue d'équipe.
 Toute utilisation réelle exige des fiches approuvées par des professionnels, des numéros
 d'urgence locaux vérifiés, TLS, RBAC admin, rétention des données et une validation clinique indépendante.

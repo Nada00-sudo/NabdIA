@@ -5,7 +5,7 @@
 **Établissement :** ENSA Tanger, Génie Informatique  
 **Équipe :** Nada El Oukili, Douae Rajei, Salma Marzouk  
 **Date de clôture technique du lot :** 31 décembre 2026  
-**Branche :** `sprint/4-mvp` (locale, commit MVP `9c618ee`)
+**Branche :** `sprint/4-mvp` (publiée sur GitHub, commit MVP `69c7b5a` ; arbre identique au commit local `9c618ee`)
 
 ### 1. Objectif du sprint
 Partir de l'intégration du Sprint 3 pour disposer d'un prototype complet et démontrable :

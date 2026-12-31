@@ -3,7 +3,7 @@
 
 Équipe : Nada El Oukili — AI & Guidance ; Douae Rajei — Users & Sessions ; Salma Marzouk — Protocol Management.  
 ENSA Tanger · Projet NabdIA · Clôture technique du lot : 31 décembre 2026.  
-Branche : `sprint/3-integration` (locale à la date de préparation).
+Branche : `sprint/3-integration` (publiée sur GitHub le 31 décembre 2026).
 
 ## Objectif
 Connecter les trois microservices autonomes du Sprint 2 et conserver l'interface mobile réalisée
@@ -14,12 +14,12 @@ par Douae. Assurer un contrat REST commun sur le parcours session → classifica
 - `feature/users` : `0628609` ; contient `ec5a55b` (« Sprint 3: add Expo mobile accounts, guest sessions, GPS, guidance client and history »).
 - `feature/protocols` : `d833538`, déjà inclus dans l'historique de `feature/users`.
 - `feature/ai-guidance` : `becc4a1` ; agents, LangGraph, mocks, garde-fous et Docker.
-- Les merges locaux ont préservé les commits d'origine, puis les contrats ont été alignés (`a479b34`).
+- Les merges ont préservé les commits d'origine, puis les contrats ont été alignés (commit local `a479b34`, commit publié `d51de2a` ; arbre de fichiers identique).
 
 ## Tâches et livrables
 | ID | Responsable de domaine | Tâche | État |
 |---|---|---|---|
-| S3-01 | Équipe | Fusionner les trois branches et résoudre les écarts | Réalisé localement |
+| S3-01 | Équipe | Fusionner les trois branches et résoudre les écarts | Réalisé et publié |
 | S3-02 | Douae | Intégrer et conserver l'application Expo (comptes, invité, sessions, historique) | Réalisé |
 | S3-03 | Salma | Ajouter la question, les types et les transitions au contrat Spring Boot | Réalisé |
 | S3-04 | Nada | Remplacer le mock implicite par ProtocolClient HTTP et adapter les DTO | Réalisé |
