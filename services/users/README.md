@@ -52,3 +52,10 @@ Prototype avec données fictives. Les coordonnées fournies sont persistées et 
 Ouvrir pom.xml dans IntelliJ en mode projet Maven. Dans src/main/java/com/nabdia/users, commencer par UsersApplication, puis suivre SessionController → SessionService → SessionUrgenceRepository. Les classes entity représentent les tables. Les records dto définissent les entrées et sorties. SecurityConfig valide le JWT émis par TokenService. ApiTest illustre les parcours et les refus d’accès.
 
 Le client peut envoyer operationId avec une réponse. Répéter la même opération dans la même session active renvoie la réponse existante. Une valeur différente pour la même clé renvoie 409. Pour les tests PostgreSQL, utiliser une base vide dédiée à chaque exécution.
+
+## Intégration Sprint 3–5
+Voir ../../README.md et ../../docs/architecture.md. AI_URL=http://ai:8000 dans Docker.
+POST /api/sessions/{id}/guidance et /guidance/next contrôlent l'appartenance de la
+session, transmettent l'UUID à FastAPI et sauvegardent les réponses de façon idempotente.
+POST /api/sessions/{id}/location enregistre la position si l'utilisateur le demande.
+La passerelle intégrée sert l'interface web sur le port 8080. Le backend reste 8081.

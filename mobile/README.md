@@ -38,3 +38,9 @@ La réponse Step contient sessionId, scenario, stepId, done, question et éventu
 Le service IA et la passerelle n’étaient pas implémentés sur les branches inspectées. Sans démo, leurs routes sont nécessaires pour le guidage. Le compte, les sessions, le bilan et l’historique fonctionnent directement avec Users.
 
 Contrôles locaux avec npm.cmd run check et npx.cmd expo export --platform android. Un export JavaScript ne produit pas un APK.
+
+## Sprint 4
+La même interface peut être exportée avec `npm run build:web` puis servie par le
+gateway Docker (port 8080). Le JWT est conservé en mémoire sur le web, SecureStore
+sur mobile. EXPO_PUBLIC_API_URL pointe vers le gateway (8080) en mode natif.
+Lancer le compose à la racine avant de tester. Ne pas envoyer de données médicales réelles.

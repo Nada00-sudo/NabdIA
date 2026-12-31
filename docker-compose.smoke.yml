@@ -1,0 +1,18 @@
+# TEST ONLY: do not use the fake model with any real emergency.
+services:
+  fake-ollama:
+    image: python:3.11-alpine
+    volumes:
+      - ./scripts/fake_ollama.py:/fake_ollama.py:ro
+    command: ["python", "/fake_ollama.py"]
+  ai:
+    environment:
+      OLLAMA_URL: http://fake-ollama:11434
+      OLLAMA_MODEL: mistral:latest
+      PROTOCOL_MODE: demo
+    depends_on:
+      - protocols
+      - fake-ollama
+  protocols:
+    environment:
+      NABDIA_DEMO_MODE: "true"

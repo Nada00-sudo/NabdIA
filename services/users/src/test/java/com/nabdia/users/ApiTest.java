@@ -17,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class ApiTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    com.nabdia.users.service.GuidanceClient guidance;
     static final String ROOT="/api/sessions";
     static final String USER="{\"email\":\"test@example.org\",\"password\":\"test-only123\"}";
 
@@ -63,6 +65,35 @@ class ApiTest {
         call(path+"/bilan",call(ROOT,null,"{}",201).at("/guest/token").asText(),null,404);
         call(ROOT+"/history",token,null,403);
         call(path+"/responses",token,"{\"question\":\"Test\"}",400);
+    }
+
+    @Test void authenticatedGuidanceAndReplay() throws Exception {
+        var guest = call(ROOT,null,"{}",201);
+        String id=guest.get("id").asText(), path=ROOT+"/"+id, token=guest.at("/guest/token").asText();
+        String other=call(ROOT,null,"{}",201).at("/guest/token").asText();
+        var first=json.createObjectNode().put("session_id",id).put("scenario","HEMORRAGIE")
+            .put("current_step",1).put("question","Question fictive ?").put("instruction","Exercice")
+            .put("finished",false).put("protocol_id",1).put("protocol_version",1).put("protocol_status","TEST");
+        var end=json.createObjectNode().put("session_id",id).put("scenario","HEMORRAGIE")
+            .put("current_step",2).put("finished",true).put("instruction","Fin fictive")
+            .put("protocol_id",1).put("protocol_version",1).put("protocol_status","TEST");
+        org.mockito.Mockito.when(guidance.start(id,"Exercice")).thenReturn(first);
+        org.mockito.Mockito.when(guidance.next(id,1,"op-1",true)).thenReturn(end);
+        call(path+"/guidance",other,"{\"message\":\"Exercice\"}",404);
+        call(path+"/guidance",token,"{\"message\":\"Exercice\"}",200);
+        call(path+"/guidance",token,"{\"message\":\"Exercice\"}",200);
+        String next="{\"currentStep\":1,\"operationId\":\"op-1\",\"answer\":true}";
+        call(path+"/guidance/next",token,next,200);
+        call(path+"/guidance/next",token,next,200);
+        call(path+"/guidance/next",token,next.replace("true","false"),409);
+        org.mockito.Mockito.verify(guidance,org.mockito.Mockito.times(1)).start(id,"Exercice");
+        org.mockito.Mockito.verify(guidance,org.mockito.Mockito.times(1)).next(id,1,"op-1",true);
+        call(path+"/location",token,"{\"latitude\":35.7,\"longitude\":-5.8}",200);
+        call(path+"/close",token,"{\"scenario\":\"INCONNU\"}",200);
+        var report=call(path+"/bilan",token,null,200);
+        assertEquals(1,report.get("responses").size());
+        assertEquals("HEMORRAGIE",report.at("/session/scenario").asText());
+        assertEquals(35.7,report.at("/session/latitude").asDouble());
     }
 
     @Test void invalidInput() throws Exception {

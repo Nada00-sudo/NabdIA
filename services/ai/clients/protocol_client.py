@@ -18,7 +18,7 @@ class ProtocolClient:
             return None
         if scenario == Scenario.INCONNU:
             return None
-        with httpx.Client(timeout=5, transport=self.transport) as client:
+        with httpx.Client(timeout=5, transport=self.transport, trust_env=False) as client:
             response = client.get(self.url + "/api/protocols/search",
                                   params={"scenario": scenario.value, "lang": "fr"})
         if response.status_code == 404:

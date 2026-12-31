@@ -21,40 +21,40 @@ public class SessionController {
     }
 
     @PostMapping("/api/sessions/{id}/responses") @ResponseStatus(CREATED)
-    public Answer respond(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Input input) {
+    public Answer respond(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Input input) {
         return service.respond(id, jwt, input);
     }
 
     @PostMapping("/api/sessions/{id}/guidance")
-    public com.fasterxml.jackson.databind.JsonNode guide(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+    public com.fasterxml.jackson.databind.JsonNode guide(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt,
                                                        @Valid @RequestBody GuidanceStart input) {
         return service.guide(id, jwt, input);
     }
 
     @PostMapping("/api/sessions/{id}/guidance/next")
-    public com.fasterxml.jackson.databind.JsonNode next(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+    public com.fasterxml.jackson.databind.JsonNode next(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt,
                                                       @Valid @RequestBody GuidanceNext input) {
         return service.next(id, jwt, input);
     }
 
     @PostMapping("/api/sessions/{id}/location")
-    public Summary locate(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt,
+    public Summary locate(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt,
                           @Valid @RequestBody LocationUpdate input) {
         return service.locate(id, jwt, input);
     }
 
     @GetMapping("/api/sessions/history")
-    public List<Summary> history(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue="0") int page) {
+    public List<Summary> history(@AuthenticationPrincipal Jwt jwt, @RequestParam(value="page", defaultValue="0") int page) {
         return service.history(jwt, page);
     }
 
     @GetMapping("/api/sessions/{id}/bilan")
-    public Report bilan(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+    public Report bilan(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt) {
         return service.bilan(id, jwt);
     }
 
     @PostMapping("/api/sessions/{id}/close")
-    public Summary close(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Finish input) {
+    public Summary close(@PathVariable("id") UUID id, @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Finish input) {
         return service.close(id, jwt, input);
     }
 }

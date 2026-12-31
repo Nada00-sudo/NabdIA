@@ -65,7 +65,9 @@ public class SessionService {
     @Transactional
     public Answer respond(UUID id, Jwt jwt, Input input) {
         var response = new Reponse();
-        response.setSession(owned(id,jwt,true));
+        var session = owned(id,jwt,true);
+        if (session.getGuidanceResult() != null) throw new ResponseStatusException(CONFLICT);
+        response.setSession(session);
         if (input.operationId()!=null) {
             var existing = answers.findBySessionIdAndOperationId(id,input.operationId());
             if (existing.isPresent()) {

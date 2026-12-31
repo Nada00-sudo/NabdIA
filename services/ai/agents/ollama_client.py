@@ -16,7 +16,8 @@ class OllamaClient:
                 "format": "json",
                 "options": {"temperature": 0}
             },
-            timeout=120.0
+            timeout=120.0,
+            trust_env=False
         )
 
         response.raise_for_status()
@@ -28,7 +29,8 @@ class OllamaClient:
         try:
             response = httpx.get(
                 f"{OLLAMA_URL}/api/tags",
-                timeout=5.0
+                timeout=5.0,
+                trust_env=False
             )
 
             response.raise_for_status()

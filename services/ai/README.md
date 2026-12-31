@@ -143,3 +143,11 @@ Exécution dans Docker :
 ## Branche Git
 
 feature/ai-guidance
+
+## Intégration Sprint 3–5
+En mode intégré utiliser le docker-compose.yml à la racine. Le client ProtocolClient
+appelle Spring Boot Protocols via PROTOCOL_URL. PROTOCOL_MODE=demo accepte uniquement
+les fiches TEST ; validated accepte uniquement VALIDATED. mock est réservé aux tests
+locaux et au compose autonome. Le navigateur/mobile appelle Users (JWT), qui transmet
+l'UUID et une opération idempotente à l'IA. Les instructions ne sont jamais générées
+par le modèle. L'état LangGraph reste en mémoire d'un processus.
