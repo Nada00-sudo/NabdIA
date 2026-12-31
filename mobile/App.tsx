@@ -6,6 +6,7 @@ import {
   TextInput,
   ActivityIndicator,
   StatusBar,
+  Platform,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
@@ -26,6 +27,11 @@ import { Bilan } from "./screens/Bilan";
 type Page =
   "home" | "register" | "login" | "session" | "history" | "report" | "profile";
 const storage = "nabdia.account";
+const accountStore = {
+  get: () => Platform.OS === "web" ? Promise.resolve(null) : SecureStore.getItemAsync(storage),
+  set: (value: string) => Platform.OS === "web" ? Promise.resolve() : SecureStore.setItemAsync(storage, value),
+  remove: () => Platform.OS === "web" ? Promise.resolve() : SecureStore.deleteItemAsync(storage),
+};
 export default function App() {
   const [page, go] = useState<Page>("home");
   const [account, setAccount] = useState<Account>();
@@ -48,11 +54,11 @@ export default function App() {
   }, [page, error]);
   useEffect(() => {
     void run(async () => {
-      const value = await SecureStore.getItemAsync(storage);
+      const value = await accountStore.get();
       if (value) {
         const a: Account = JSON.parse(value);
         if (Date.parse(a.expiresAt) > Date.now()) setAccount(a);
-        else await SecureStore.deleteItemAsync(storage);
+        else await accountStore.remove();
       }
     });
   }, []);
@@ -84,7 +90,7 @@ export default function App() {
     setHistory([]);
     setAccount(undefined);
     setEmail("");
-    await SecureStore.deleteItemAsync(storage);
+    await accountStore.remove();
   }
   async function run(action: () => Promise<void>) {
     if (lock.current) return;
@@ -117,7 +123,7 @@ export default function App() {
       password,
     });
     const user = { ...access, email: email.trim() };
-    await SecureStore.setItemAsync(storage, JSON.stringify(user));
+    await accountStore.set(JSON.stringify(user));
     setAccount(user);
     reset();
   }
@@ -216,7 +222,7 @@ export default function App() {
             </Text>
           </View>
           <Text style={{ color: "#673c42" }}>
-            Exercice uniquement · Ne remplace pas les secours.
+            Prototype pédagogique · En cas d’urgence réelle, contactez directement les secours.
           </Text>
           {error !== "" && (
             <Text

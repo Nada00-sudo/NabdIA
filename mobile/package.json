@@ -5,18 +5,22 @@
   "main": "expo/AppEntry",
   "scripts": {
     "start": "expo start",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "build:web": "expo export --platform web"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
     "expo": "~54.0.0",
-    "react": "19.1.0",
-    "react-native": "0.81.5",
-    "expo-secure-store": "~15.0.8",
     "expo-location": "~19.0.8",
-    "react-native-safe-area-context": "~5.6.0"
+    "expo-secure-store": "~15.0.8",
+    "react": "19.1.0",
+    "react-dom": "^19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
-    "typescript": "~5.9.2",
-    "@types/react": "~19.1.10"
+    "@types/react": "~19.1.10",
+    "typescript": "~5.9.2"
   }
 }

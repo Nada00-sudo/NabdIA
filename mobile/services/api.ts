@@ -2,7 +2,7 @@ import { Platform } from "react-native";
 import type { Active, Step, Pending } from "../models/session";
 const base =
   process.env.EXPO_PUBLIC_API_URL ||
-  (Platform.OS === "android"
+  (Platform.OS === "web" ? "" : Platform.OS === "android"
     ? "http://10.0.2.2:8080"
     : "http://localhost:8080");
 export const demo = process.env.EXPO_PUBLIC_DEMO === "1";

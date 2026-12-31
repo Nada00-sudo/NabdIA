@@ -52,6 +52,54 @@ public class FicheService {
         return toResponse(repository.save(fiche));
     }
 
+    @Transactional
+    public FicheResponse update(Long id, FicheRequest request) {
+        FicheReflexe fiche = findOrThrow(id);
+        if (fiche.getStatut() != StatutFiche.DRAFT) throw new BusinessException("Seul un brouillon est modifiable");
+        validateStructure(request);
+        if (!fiche.getScenario().equals(request.scenario().trim().toUpperCase(Locale.ROOT))
+                || !fiche.getLangue().equals(request.langue().trim().toLowerCase(Locale.ROOT)))
+            throw new BusinessException("Le scénario et la langue ne changent pas ; créer une nouvelle fiche");
+        fiche.setSource(request.source());
+        fiche.getEtapes().clear();
+        for (var e : request.etapes()) {
+            var step = new EtapeProtocole();
+            step.setOrdre(e.ordre());
+            step.setConsigne(e.consigne());
+            step.setQuestion(e.question());
+            step.setTypeQuestion(e.typeQuestion());
+            if (e.transitions() != null) for (var t : e.transitions()) {
+                var transition = new Transition();
+                transition.setCondition(t.condition().trim().toUpperCase(Locale.ROOT));
+                transition.setEtapeSuivanteOrdre(t.etapeSuivanteOrdre());
+                step.addTransition(transition);
+            }
+            fiche.addEtape(step);
+        }
+        return toResponse(repository.saveAndFlush(fiche));
+    }
+
+    @Transactional(readOnly = true)
+    public List<FicheResponse> list() {
+        return repository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    @Transactional
+    public FicheResponse submit(Long id) {
+        var fiche = findOrThrow(id);
+        if (fiche.getStatut() != StatutFiche.DRAFT) throw new BusinessException("Brouillon requis");
+        fiche.setStatut(StatutFiche.PENDING_VALIDATION);
+        return toResponse(fiche);
+    }
+
+    @Transactional
+    public FicheResponse reject(Long id) {
+        var fiche = findOrThrow(id);
+        if (fiche.getStatut() != StatutFiche.PENDING_VALIDATION) throw new BusinessException("Validation en attente requise");
+        fiche.setStatut(StatutFiche.REJECTED);
+        return toResponse(fiche);
+    }
+
     @Transactional(readOnly = true)
     public FicheResponse getById(Long id) {
         return toResponse(findOrThrow(id));

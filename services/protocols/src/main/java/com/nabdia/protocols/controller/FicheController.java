@@ -36,6 +36,34 @@ public class FicheController {
         return service.create(request);
     }
 
+    @GetMapping
+    public java.util.List<FicheResponse> list(@RequestHeader(value = "X-Protocol-Admin-Key", required = false) String key) {
+        requireAdmin(key);
+        return service.list();
+    }
+
+    @PutMapping("/{id}")
+    public FicheResponse update(@PathVariable Long id,
+            @RequestHeader(value = "X-Protocol-Admin-Key", required = false) String key,
+            @Valid @RequestBody FicheRequest request) {
+        requireAdmin(key);
+        return service.update(id, request);
+    }
+
+    @PostMapping("/{id}/submit")
+    public FicheResponse submit(@PathVariable Long id,
+            @RequestHeader(value = "X-Protocol-Admin-Key", required = false) String key) {
+        requireAdmin(key);
+        return service.submit(id);
+    }
+
+    @PostMapping("/{id}/reject")
+    public FicheResponse reject(@PathVariable Long id,
+            @RequestHeader(value = "X-Protocol-Admin-Key", required = false) String key) {
+        requireAdmin(key);
+        return service.reject(id);
+    }
+
     @GetMapping("/health")
     public java.util.Map<String,String> health() { return java.util.Map.of("status", "UP"); }
 
@@ -46,7 +74,9 @@ public class FicheController {
     }
 
     @GetMapping("/{id}")
-    public FicheResponse getById(@PathVariable Long id) {
+    public FicheResponse getById(@PathVariable Long id,
+            @RequestHeader(value = "X-Protocol-Admin-Key", required = false) String key) {
+        requireAdmin(key);
         return service.getById(id);
     }
 
