@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "NabdIA",
+    "slug": "nabdia",
+    "version": "1.0.0",
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Afficher votre position sur cet appareil pendant la session."
+        }
+      ]
+    ],
+    "android": { "package": "com.nabdia.mobile" },
+    "ios": { "bundleIdentifier": "com.nabdia.mobile" }
+  }
+}
