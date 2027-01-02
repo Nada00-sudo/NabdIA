@@ -47,6 +47,15 @@ def wait():
                     raise RuntimeError(f"Service non prêt : {base}{path}") from None
                 time.sleep(3)
 
+def finish_demo(path, token, state, answer):
+    for n in range(2, 7):
+        assert not state["finished"] and state["question"], state.get("error")
+        state = call(path + "/guidance/next", 200, {
+            "currentStep": state["current_step"], "operationId": f"smoke-{n}",
+            "answer": answer}, token)
+    assert state["finished"] and state["current_step"] == (10 if answer else 11)
+
+
 def main():
     wait()
     inbox = "smoke-" + uuid.uuid4().hex + "@example.invalid"
@@ -67,14 +76,15 @@ def main():
     call(path + "/location", 200, {"latitude": 35.7, "longitude": -5.8}, token)
     op = {"currentStep": 1, "operationId": "smoke-yes", "answer": True}
     final = call(path + "/guidance/next", 200, op, token)
-    assert final["finished"] and final["current_step"] == 2, final.get("error")
+    assert not final["finished"] and final["current_step"] == 2, final.get("error")
     assert call(path + "/guidance/next", 200, op, token) == final
     call(path + "/guidance/next", 409, {**op, "answer": False}, token)
+    finish_demo(path, token, final, True)
     call(path + "/close", 200, {"scenario": "HEMORRAGIE"}, token)
     report = call(path + "/bilan", token=token)
     assert report["session"]["scenario"] == "HEMORRAGIE"
     assert report["session"]["latitude"] == 35.7 and report["session"]["longitude"] == -5.8
-    assert len(report["responses"]) == 1 and report["responses"][0]["answer"] is True
+    assert len(report["responses"]) == 6 and report["responses"][0]["answer"] is True
     assert any(x["id"] == sid for x in call("/api/sessions/history", token=token))
     # Negative branch and independent guest session.
     guest_path = "/api/sessions/" + guest["id"]
@@ -82,7 +92,8 @@ def main():
     assert neg["current_step"] == 1 and neg["protocol_status"] == "TEST"
     end = call(guest_path + "/guidance/next", 200, {
         "currentStep": 1, "operationId": "smoke-no", "answer": False}, foreign)
-    assert end["finished"] and end["current_step"] == 3, end.get("error")
+    assert not end["finished"] and end["current_step"] == 3, end.get("error")
+    finish_demo(guest_path, foreign, end, False)
     call(guest_path + "/close", 200, {"scenario": "HEMORRAGIE"}, foreign)
     call("/api/sessions/history", 403, token=foreign)
     if not DIRECT:

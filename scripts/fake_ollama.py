@@ -31,7 +31,10 @@ class Handler(BaseHTTPRequestHandler):
             # Only a single test phrase is recognized, all others return unknown.
             result = {"scenario": "HEMORRAGIE", "confidence": 0.99} if witness == "Exercice fictif : une personne saigne" else {"scenario":"INCONNU","confidence":0.0}
         else:
-            result = {"interpretation": {"Oui": "SAIGNEMENT_PRESENT", "Non": "SAIGNEMENT_ABSENT"}.get(witness,"INCONNU"), "confidence": 0.99 if witness in ("Oui","Non") else 0.0}
+            labels = {"Oui": "OUI", "Non": "NON"}
+            if "La personne saigne-t-elle ?" in prompt:
+                labels = {"Oui": "SAIGNEMENT_PRESENT", "Non": "SAIGNEMENT_ABSENT"}
+            result = {"interpretation": labels.get(witness,"INCONNU"), "confidence": 0.99 if witness in ("Oui","Non") else 0.0}
         self.send_json({"response": json.dumps(result, ensure_ascii=False)})
 
 if __name__ == "__main__":

@@ -137,8 +137,12 @@ public class FicheService {
 
     @Transactional
     public void seedTest(FicheRequest request) {
-        if (!demo || repository.findFirstByScenarioAndLangueAndStatutOrderByVersionDesc(
-                request.scenario(), request.langue(), StatutFiche.TEST).isPresent()) return;
+        if (!demo) return;
+        var latest = repository.findFirstByScenarioAndLangueAndStatutOrderByVersionDesc(
+                request.scenario(), request.langue(), StatutFiche.TEST);
+        // Upgrade only the original bundled demo. Preserve custom fixtures and old sessions.
+        if (latest.isPresent() && (!"Exercice fictif NabdIA — non médical".equals(latest.get().getSource())
+                || Objects.equals(latest.get().getSource(), request.source()))) return;
         FicheResponse created = create(request);
         findOrThrow(created.id()).setStatut(StatutFiche.TEST);
     }
