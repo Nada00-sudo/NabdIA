@@ -1,0 +1,992 @@
+[
+  {
+    "scenario": "HEMORRAGIE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne saigne-t-elle ?",
+        "typeQuestion": "SAIGNEMENT",
+        "transitions": [
+          {
+            "condition": "SAIGNEMENT_PRESENT",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "SAIGNEMENT_ABSENT",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne peut-elle indiquer la zone concernée ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous vu une blessure ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous vu comment la blessure est survenue ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "La blessure est-elle liée à une chute ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Un autre témoin a-t-il vu la scène ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "ARRET_CARDIAQUE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne respire-t-elle normalement ?",
+        "typeQuestion": "RESPIRATION",
+        "transitions": [
+          {
+            "condition": "RESPIRATION_PRESENTE",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "RESPIRATION_ABSENTE",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne répond-elle quand on lui parle ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous vu la personne perdre connaissance ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous assisté au début de la scène ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne était-elle en mouvement juste avant ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Quelqu’un a-t-il vu le début de la scène ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "BRULURE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne est-elle consciente ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne peut-elle décrire ce qui s’est passé ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "Un témoin a-t-il vu ce qui s’est passé ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "Connaissez-vous la cause de la brûlure ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "Un liquide chaud est-il en cause ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Un objet chaud est-il visible à proximité ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "ETOUFFEMENT",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne peut-elle parler ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne peut-elle dire ce qui la gêne ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne peut-elle faire un signe de la main ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne était-elle en train de manger ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "Savez-vous quel aliment elle mangeait ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous vu un petit objet près de la personne ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "INCONSCIENCE",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne respire-t-elle normalement ?",
+        "typeQuestion": "RESPIRATION",
+        "transitions": [
+          {
+            "condition": "RESPIRATION_PRESENTE",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "RESPIRATION_ABSENTE",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne réagit-elle à votre voix ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous vu la personne tomber ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "Savez-vous depuis quand elle est dans cet état ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "Pouvez-vous préciser l’heure exacte ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Quelqu’un sait-il quand elle a été vue éveillée pour la dernière fois ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  },
+  {
+    "scenario": "AVC",
+    "langue": "fr",
+    "source": "Exercice fictif NabdIA — non médical (v2)",
+    "etapes": [
+      {
+        "ordre": 1,
+        "consigne": "Simulation uniquement — question 1 sur 6",
+        "question": "La personne présente-t-elle des difficultés à parler ?",
+        "typeQuestion": "OUI_NON",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 2
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 3
+          }
+        ]
+      },
+      {
+        "ordre": 2,
+        "typeQuestion": "OUI_NON",
+        "question": "La personne semble-t-elle comprendre vos questions ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 3,
+        "typeQuestion": "OUI_NON",
+        "question": "Avez-vous remarqué un changement dans ses gestes ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 4
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 4
+          }
+        ],
+        "consigne": "Simulation uniquement — question 2 sur 6"
+      },
+      {
+        "ordre": 4,
+        "typeQuestion": "OUI_NON",
+        "question": "Savez-vous quand les premiers signes sont apparus ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 5
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 6
+          }
+        ],
+        "consigne": "Simulation uniquement — question 3 sur 6"
+      },
+      {
+        "ordre": 5,
+        "typeQuestion": "OUI_NON",
+        "question": "Les signes sont-ils apparus d’un seul coup ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 6,
+        "typeQuestion": "OUI_NON",
+        "question": "Un proche connaît-il l’heure du dernier échange habituel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 7
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 7
+          }
+        ],
+        "consigne": "Simulation uniquement — question 4 sur 6"
+      },
+      {
+        "ordre": 7,
+        "typeQuestion": "OUI_NON",
+        "question": "Les secours ont-ils déjà été contactés dans cette simulation ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 8
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 9
+          }
+        ],
+        "consigne": "Simulation uniquement — question 5 sur 6"
+      },
+      {
+        "ordre": 8,
+        "typeQuestion": "OUI_NON",
+        "question": "Le lieu exact a-t-il été communiqué aux secours ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 9,
+        "typeQuestion": "OUI_NON",
+        "question": "Une autre personne est-elle présente pour simuler l’appel ?",
+        "transitions": [
+          {
+            "condition": "OUI",
+            "etapeSuivanteOrdre": 10
+          },
+          {
+            "condition": "NON",
+            "etapeSuivanteOrdre": 11
+          }
+        ],
+        "consigne": "Simulation uniquement — question 6 sur 6"
+      },
+      {
+        "ordre": 10,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      },
+      {
+        "ordre": 11,
+        "consigne": "Fin de l’exercice fictif. Les six réponses sont disponibles dans le bilan.",
+        "question": null,
+        "typeQuestion": "FIN",
+        "transitions": []
+      }
+    ]
+  }
+]

@@ -1,42 +1,104 @@
+name: nabdia
 services:
-  # ---------- Infrastructure ----------
   postgres-users:
     image: postgres:16
-    container_name: nabdia-postgres-users
     environment:
       POSTGRES_DB: nabdia_users
-      POSTGRES_USER: nabdia
-      POSTGRES_PASSWORD: nabdia
+      POSTGRES_USER: ${DB_USER:-nabdia}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run python scripts/init-env.py}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres_users_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   postgres-protocols:
     image: postgres:16
-    container_name: nabdia-postgres-protocols
     environment:
       POSTGRES_DB: nabdia_protocols
-      POSTGRES_USER: nabdia
-      POSTGRES_PASSWORD: nabdia
+      POSTGRES_USER: ${DB_USER:-nabdia}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run python scripts/init-env.py}
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - postgres_protocols_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
+  protocols:
+    build: ./services/protocols
+    environment:
+      DB_URL: jdbc:postgresql://postgres-protocols:5432/nabdia_protocols
+      DB_USER: ${DB_USER:-nabdia}
+      DB_PASSWORD: ${DB_PASSWORD:?Run python scripts/init-env.py}
+      NABDIA_DEMO_MODE: ${NABDIA_DEMO_MODE:-true}
+      NABDIA_PROTOCOL_ADMIN_KEY: ${NABDIA_PROTOCOL_ADMIN_KEY:-}
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      postgres-protocols:
+        condition: service_healthy
+
+  ai:
+    build: ./services/ai
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-mistral:latest}
+      PROTOCOL_URL: http://protocols:8082
+      PROTOCOL_MODE: ${PROTOCOL_MODE:-demo}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - protocols
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  users:
+    build: ./services/users
+    environment:
+      DB_URL: jdbc:postgresql://postgres-users:5432/nabdia_users
+      DB_USER: ${DB_USER:-nabdia}
+      DB_PASSWORD: ${DB_PASSWORD:?Run python scripts/init-env.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python scripts/init-env.py}
+      AI_URL: http://ai:8000
+    depends_on:
+      postgres-users:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    depends_on:
+      - users
+    ports:
+      - "8080:8080"
+
+  # Optional infrastructure. No fake claim of vector search in the MVP.
   qdrant:
     image: qdrant/qdrant
-    container_name: nabdia-qdrant
+    profiles: ["rag"]
     ports:
-      - "6333:6333"
+      - "127.0.0.1:6333:6333"
     volumes:
       - qdrant_data:/qdrant/storage
 
   ollama:
     image: ollama/ollama
-    container_name: nabdia-ollama
+    profiles: ["ollama"]
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     volumes:
       - ollama_data:/root/.ollama
 
